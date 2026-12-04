@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Nurdin</title>
+
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas visual -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Google Fonts: Amiri & Cormorant Garamond untuk nuansa elegan & kaligrafis, serta Plus Jakarta Sans & Inter untuk keterbacaan isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Konfigurasi tema warna hangat, zaitun/sage lembut, krem, dan aksen emas muda -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            krem: {
+              50: '#FCFBF7',
+              100: '#F7F3E8',
+              200: '#EFE8D5',
+              300: '#E3D7BC',
+            },
+            zaitun: {
+              50: '#F4F6F2',
+              100: '#E5EAE0',
+              200: '#C8D3BE',
+              400: '#8F9F82',
+              600: '#647558',
+              700: '#4E5C44',
+              800: '#3D4836',
+            },
+            emas: {
+              100: '#FAF3E0',
+              200: '#F1E1B8',
+              300: '#DFC385',
+              400: '#C8A45D',
+              600: '#9E7B38',
+            },
+            arang: {
+              700: '#373A36',
+              800: '#252724',
+              900: '#181A18',
+            },
+          },
+          fontFamily: {
+            serifElegant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            arab: ['"Amiri"', 'serif'],
+            sansBody: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            kertas: '0 20px 50px -15px rgba(61, 72, 54, 0.12), 0 4px 16px -4px rgba(158, 123, 56, 0.08)',
+            lembut: '0 8px 24px -6px rgba(61, 72, 54, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pola geometris islami halus sebagai latar belakang dekoratif */
+    .bg-pola-islami {
+      background-color: #FCFBF7;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(200, 211, 190, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(223, 195, 133, 0.18) 0%, transparent 48%),
+        radial-gradient(rgba(143, 159, 130, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Tekstur lembut kertas surat */
+    .lembar-surat {
+      background: linear-gradient(180deg, rgba(255, 254, 250, 0.98) 0%, rgba(252, 250, 243, 0.99) 100%);
+      border: 1px solid rgba(200, 164, 93, 0.32);
+    }
+
+    /* Efek transisi halus saat berpindah kutipan atau mode edit */
+    .transisi-halus {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gaya amplop interaktif 3D yang hangat dan elegan */
+    .wadah-amplop-3d {
+      perspective: 1200px;
+    }
+
+    .badan-amplop {
+      background: linear-gradient(160deg, #F5EFE0 0%, #ECE2C8 55%, #E3D5B4 100%);
+      border: 1px solid rgba(200, 164, 93, 0.45);
+      box-shadow: 0 24px 55px -16px rgba(61, 72, 54, 0.18), 0 8px 20px -6px rgba(158, 123, 56, 0.12);
+    }
+
+    /* Penutup atas amplop (flap) dengan engsel di bagian atas */
+    .tutup-amplop {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s linear 0.35s;
+      z-index: 25;
+    }
+
+    .amplop-terbuka .tutup-amplop {
+      transform: rotateX(176deg);
+      z-index: 5;
+    }
+
+    /* Sisi dalam tutup amplop bernuansa hijau zaitun/sage lembut */
+    .sisi-dalam-tutup {
+      backface-visibility: hidden;
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #DCE4D5 0%, #C8D3BE 100%);
+    }
+
+    .sisi-luar-tutup {
+      backface-visibility: hidden;
+      background: linear-gradient(180deg, #F7F2E4 0%, #EAE0C4 100%);
+    }
+
+    /* Segel emas berukir bintang geometris lembut */
+    .segel-emas {
+      background: radial-gradient(circle at 30% 30%, #F1E1B8 0%, #DFC385 55%, #C8A45D 100%);
+      box-shadow: 0 6px 16px rgba(158, 123, 56, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .amplop-terbuka .segel-emas {
+      transform: translate(-50%, -50%) scale(0.82);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Lembar surat yang muncul keluar saat amplop dibuka */
+    .surat-di-amplop {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      overflow: hidden;
+      transition:
+        max-height 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.7s ease 0.25s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        margin-top 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .amplop-terbuka .surat-di-amplop {
+      max-height: 4200px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      overflow: visible;
+      margin-top: 1.5rem;
+    }
+
+    /* Gaya khusus saat mencetak atau menyimpan sebagai PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #181A18 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .wadah-amplop-sampul {
+        display: none !important;
+      }
+      .surat-di-amplop {
+        max-height: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-top: 0 !important;
+        overflow: visible !important;
+      }
+      .cetak-penuh {
+        box-shadow: none !important;
+        border: 1px solid #D6C9A9 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 24px !important;
+      }
+      .bg-pola-islami {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pola-islami text-arang-800 font-sansBody antialiased min-h-screen selection:bg-zaitun-200 selection:text-arang-900">
+
+  <!-- Notifikasi toast lembut (menggantikan alert bawaan browser) -->
+  <div
+    id="toastNotifikasi"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 bg-zaitun-800 text-krem-50 px-5 py-3 rounded-full shadow-lg border border-emas-300/40 text-sm font-medium">
+      <svg class="w-4 h-4 text-emas-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="pesanToast">Pesan berhasil diperbarui</span>
+    </div>
+  </div>
+
+  <!-- Wadah utama halaman -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- Panel kontrol atas (Mode Edit, Salin, Cetak/Simpan, Reset) -->
+    <header class="no-print mb-6 sm:mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-krem-100/90 backdrop-blur-sm border border-emas-200 rounded-2xl p-4 shadow-lembut">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-zaitun-100 border border-zaitun-200 flex items-center justify-center text-zaitun-700 shrink-0">
+            <!-- Ikon bulan sabit & bintang kecil -->
+            <svg class="w-5 h-5 text-emas-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest text-zaitun-700 font-semibold">Ruang Cinta &amp; Doa</p>
+            <h1 class="font-serifElegant text-xl sm:text-2xl font-semibold text-arang-900 leading-tight">
+              Untuk <span id="judulAtasNurdin">Nurdin</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Tombol aksi -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="tombolModeEdit"
+            onclick="toggleModeEdit()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-zaitun-700 hover:bg-zaitun-800 text-krem-50 shadow-sm transisi-halus cursor-pointer"
+          >
+            <svg id="ikonEdit" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span id="labelModeEdit">Sesuaikan Surat</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="salinSurat()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-krem-50 hover:bg-emas-100 text-arang-800 border border-emas-300 transisi-halus cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-emas-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Salin Surat</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="cetakSurat()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-krem-50 hover:bg-zaitun-100 text-zaitun-800 border border-zaitun-200 transisi-halus cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-zaitun-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Cetak / Simpan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer / Panel Penyesuaian Nama, Panggilan Sayang, dan Isi Surat -->
+      <div
+        id="panelEditor"
+        class="hidden mt-4 bg-krem-50 border border-emas-300 rounded-2xl p-5 sm:p-6 shadow-lembut transisi-halus"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-emas-200">
+          <div>
+            <h2 class="font-serifElegant text-xl font-semibold text-arang-900">
+              Sesuaikan Nama, Panggilan Sayang &amp; Isi Surat
+            </h2>
+            <p class="text-xs sm:text-sm text-arang-700 mt-0.5">
+              Setiap perubahan langsung tampil pada amplop dan lembar surat di bawah ini.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="resetKeBawaan()"
+            class="text-xs font-medium text-emas-600 hover:text-zaitun-800 underline underline-offset-4 cursor-pointer"
+          >
+            Kembalikan ke Teks Bawaan
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div>
+            <label for="inputPanggilanSuami" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Panggilan Suami
+            </label>
+            <input
+              type="text"
+              id="inputPanggilanSuami"
+              value="Imamku"
+              oninput="sinkronkanData()"
+              placeholder="Contoh: Imamku, Sayang"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+            />
+          </div>
+          <div>
+            <label for="inputNamaSuami" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Nama Suami
+            </label>
+            <input
+              type="text"
+              id="inputNamaSuami"
+              value="Nurdin"
+              oninput="sinkronkanData()"
+              placeholder="Nama suami"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+            />
+          </div>
+          <div>
+            <label for="inputNamaIstri" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Nama / Panggilanmu
+            </label>
+            <input
+              type="text"
+              id="inputNamaIstri"
+              value="Istrimu yang menyayangimu karena Allah"
+              oninput="sinkronkanData()"
+              placeholder="Nama atau panggilanmu"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+            />
+          </div>
+        </div>
+
+        <!-- Pengaturan nama & catatan rahasia khusus suami -->
+        <div class="bg-emas-100/70 border border-emas-300/80 rounded-2xl p-4 mb-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emas-600">
+              Bagian Rahasia (Hanya untuk Nurdin)
+            </span>
+            <span class="text-[11px] text-zaitun-700">Bisa dikunci dengan kata sandi</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3">
+            <div>
+              <label for="inputNamaRahasia" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+                Nama / Julukan Rahasia
+              </label>
+              <input
+                type="text"
+                id="inputNamaRahasia"
+                oninput="sinkronkanData()"
+                placeholder="Contoh: Bintang Kecilku / Nur"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+              />
+            </div>
+            <div>
+              <label for="inputSandiRahasia" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+                Kata Sandi Buka Rahasia
+              </label>
+              <input
+                type="text"
+                id="inputSandiRahasia"
+                oninput="sinkronkanData()"
+                placeholder="Kosongkan jika langsung terbuka"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+              />
+            </div>
+            <div>
+              <label for="inputPetunjukRahasia" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+                Petunjuk Sandi
+              </label>
+              <input
+                type="text"
+                id="inputPetunjukRahasia"
+                oninput="sinkronkanData()"
+                placeholder="Contoh: Tanggal nikah / panggilan manja"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900"
+              />
+            </div>
+          </div>
+          <div>
+            <label for="textareaPesanRahasia" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Pesan Rahasia untuk Nurdin
+            </label>
+            <textarea
+              id="textareaPesanRahasia"
+              rows="2"
+              oninput="sinkronkanData()"
+              placeholder="Tuliskan bisikan atau janji rahasia berdua..."
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900 leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Editor paragraf surat -->
+        <div class="space-y-4">
+          <div>
+            <label for="textareaParagraf1" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Paragraf 1 — Rasa Syukur &amp; Kehadiran Suami
+            </label>
+            <textarea
+              id="textareaParagraf1"
+              rows="4"
+              oninput="sinkronkanData()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900 leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="textareaParagraf2" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Paragraf 2 — Imam, Pendamping Hidup &amp; Sumber Ketenangan
+            </label>
+            <textarea
+              id="textareaParagraf2"
+              rows="4"
+              oninput="sinkronkanData()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900 leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="textareaDoa" class="block text-xs font-semibold uppercase tracking-wider text-zaitun-800 mb-1.5">
+              Doa Tulus untuk Suami &amp; Rumah Tangga
+            </label>
+            <textarea
+              id="textareaDoa"
+              rows="4"
+              oninput="sinkronkanData()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zaitun-200 focus:border-emas-400 focus:ring-2 focus:ring-emas-200 outline-none text-sm text-arang-900 leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-emas-200 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-zaitun-700">
+            Tips: Anda juga dapat mengklik langsung teks di lembar surat saat mode edit aktif.
+          </span>
+          <button
+            type="button"
+            onclick="toggleModeEdit()"
+            class="px-4 py-2 rounded-xl bg-zaitun-700 hover:bg-zaitun-800 text-krem-50 text-sm font-medium cursor-pointer"
+          >
+            Selesai Mengedit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Wadah Amplop Interaktif & Lembar Surat di Dalamnya -->
+    <section id="wadahInteraktifAmplop" class="wadah-amplop-3d">
+
+      <!-- Sampul Amplop Utama -->
+      <div class="wadah-amplop-sampul relative">
+        <div
+          role="button"
+          tabindex="0"
+          aria-label="Buka atau tutup amplop surat untuk Nurdin"
+          onclick="klikPermukaanAmplop(event)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAmplop();}"
+          class="badan-amplop relative rounded-3xl overflow-visible pt-6 pb-8 px-6 sm:px-10 cursor-pointer select-none"
+        >
+          <!-- Ornamen bingkai dalam halus bernuansa emas & zaitun -->
+          <div class="pointer-events-none absolute inset-3 rounded-2xl border border-emas-400/35"></div>
+
+          <!-- Penutup atas amplop (flap) yang membuka ke belakang -->
+          <div class="tutup-amplop relative mx-auto max-w-2xl h-28 sm:h-36 -mt-6 mb-2">
+            <!-- Sisi luar flap -->
+            <div class="sisi-luar-tutup absolute inset-0 rounded-b-[2.2rem] rounded-t-2xl border-b border-x border-emas-400/40 flex items-start justify-center pt-4">
+              <span class="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-zaitun-700/85 font-semibold">
+                Bismillah · Untukmu
+              </span>
+            </div>
+
+            <!-- Sisi dalam flap (terlihat saat flap terbuka) -->
+            <div class="sisi-dalam-tutup absolute inset-0 rounded-b-[2.2rem] rounded-t-2xl border border-zaitun-400/35 flex items-center justify-center">
+              <span class="font-arab text-lg sm:text-xl text-zaitun-800/80">
+                بَارَكَ اللَّهُ فِيكَ
+              </span>
+            </div>
+          </div>
+
+          <!-- Segel emas di tengah flap -->
+          <button
+            type="button"
+            id="tombolSegelAmplop"
+            onclick="event.stopPropagation(); bukaAmplop();"
+            aria-label="Buka amplop surat"
+            class="segel-emas no-print absolute left-1/2 top-24 sm:top-32 z-30 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center text-arang-900 border-2 border-krem-50/80 cursor-pointer"
+          >
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-arang-900" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L14.3 9.2L22 9.2L15.8 13.7L18.1 21L12 16.5L5.9 21L8.2 13.7L2 9.2L9.7 9.2L12 2Z" />
+            </svg>
+            <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5">Buka</span>
+          </button>
+
+          <!-- Isi muka amplop: motif geometris Islami sopan, label "Untuk: Nurdin", dan pesan hangat -->
+          <div class="relative z-10 mt-6 sm:mt-8 pt-4 text-center max-w-xl mx-auto">
+            <!-- Motif geometris bintang delapan Islami halus -->
+            <div class="flex items-center justify-center gap-3 mb-3">
+              <span class="h-px w-10 sm:w-16 bg-emas-400/60"></span>
+              <svg class="w-6 h-6 text-zaitun-700" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="9" y="9" width="18" height="18" rx="2" class="text-emas-600" />
+                <rect x="9" y="9" width="18" height="18" rx="2" transform="rotate(45 18 18)" class="text-zaitun-700" />
+                <circle cx="18" cy="18" r="2.5" fill="currentColor" class="text-emas-600" />
+              </svg>
+              <span class="h-px w-10 sm:w-16 bg-emas-400/60"></span>
+            </div>
+
+            <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-zaitun-700 font-semibold">
+              Untuk: <span id="labelAmplopNurdin" class="text-arang-900 font-bold">Nurdin</span>
+            </p>
+
+            <h2 class="font-serifElegant text-2xl sm:text-4xl font-semibold text-arang-900 mt-1.5 leading-snug">
+              Sepucuk Pesan &amp; Doa
+            </h2>
+
+            <p id="statusPesanAmplop" class="mt-2.5 text-xs sm:text-sm text-arang-700 leading-relaxed">
+              Sentuh amplop atau tekan tombol <strong>Buka Amplop</strong> untuk membaca surat penuh cinta dan doa untukmu.
+            </p>
+
+            <!-- Tombol aksi utama di bawah amplop -->
+            <div class="no-print mt-6 flex flex-wrap items-center justify-center gap-3" onclick="event.stopPropagation();">
+              <button
+                type="button"
+                id="tombolBukaTutupAmplop"
+                onclick="toggleAmplop()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zaitun-700 hover:bg-zaitun-800 text-krem-50 text-sm font-medium shadow-lembut transisi-halus cursor-pointer"
+              >
+                <svg id="ikonAksiAmplop" class="w-4 h-4 text-emas-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span id="teksTombolAmplop">Buka Amplop Surat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lembar Surat yang Muncul dari Dalam Amplop -->
+      <div id="wadahLembarSurat" class="surat-di-amplop">
+        <main class="cetak-penuh lembar-surat rounded-3xl shadow-kertas overflow-hidden">
+          <!-- Garis aksen emas tipis di bagian atas -->
+          <div class="h-1.5 w-full bg-gradient-to-r from-zaitun-400 via-emas-400 to-zaitun-400"></div>
+
+          <article class="px-6 py-8 sm:px-12 sm:py-12 lg:px-16 lg:py-14">
+
+            <!-- Baris tindakan cepat di dalam surat (Tutup Amplop / Baca Ulang) -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-emas-200/70 text-xs sm:text-sm">
+              <span class="inline-flex items-center gap-1.5 text-zaitun-700 font-medium">
+                <span class="w-2 h-2 rounded-full bg-zaitun-600"></span>
+                Surat terbuka untuk <strong id="ringkasanPenerimaSurat" class="text-arang-900">Nurdin</strong>
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="bacaUlangSurat()"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-krem-100 hover:bg-emas-100 text-arang-800 border border-emas-200 font-medium transisi-halus cursor-pointer"
+                >
+                  <span>Baca Ulang</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="tutupAmplop()"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zaitun-50 hover:bg-zaitun-100 text-zaitun-800 border border-zaitun-200 font-medium transisi-halus cursor-pointer"
+                >
+                  <span>Tutup Amplop</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 1. Pembuka Bernuansa Islami -->
+            <section class="text-center pb-8 border-b border-emas-200/80">
+              <p
+                id="teksBasmalah"
+                class="font-arab text-2xl sm:text-3xl md:text-4xl text-zaitun-800 leading-loose mb-1"
+                dir="rtl"
+              >
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+              </p>
+              <p class="text-xs sm:text-sm tracking-widest uppercase text-emas-600 font-medium mb-5">
+                Bismillahirrahmanirrahim
+              </p>
+
+              <!-- Ornamen pemisah kaligrafis sederhana -->
+              <div class="flex items-center justify-center gap-3 mb-5">
+                <span class="h-px w-12 sm:w-20 bg-emas-300"></span>
+                <svg class="w-4 h-4 text-emas-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+                </svg>
+                <span class="h-px w-12 sm:w-20 bg-emas-300"></span>
+              </div>
+
+              <p class="text-sm sm:text-base text-zaitun-700 font-medium mb-2">
+                Assalamu’alaikum warahmatullahi wabarakatuh
+              </p>
+              <h2 class="font-serifElegant text-3xl sm:text-4xl md:text-5xl font-semibold text-arang-900 tracking-tight">
+                Untuk <span id="tampilPanggilanSuami" class="text-zaitun-700 italic">Imamku</span>,
+                <span id="tampilNamaSuami" class="underline decoration-emas-300 decoration-2 underline-offset-4">Nurdin</span>
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-arang-700 max-w-xl mx-auto leading-relaxed">
+                Sebuah surat kecil dari lubuk hati terdalam—tentang rasa syukur atas dipertemukan, ketenangan rumah tangga, dan doa agar langkah kita selalu berada dalam ridha-Nya.
+              </p>
+            </section>
+
+            <!-- 2. Isi Surat & Doa -->
+            <section class="py-8 space-y-6 text-arang-800 text-base sm:text-lg leading-relaxed">
+              <p
+                id="tampilParagraf1"
+                oninput="ambilEditLangsung('paragraf1', this.innerText)"
+                class="rounded-xl transition-colors"
+              ></p>
+
+              <p
+                id="tampilParagraf2"
+                oninput="ambilEditLangsung('paragraf2', this.innerText)"
+                class="rounded-xl transition-colors"
+              ></p>
+
+              <!-- Kotak khusus doa tulus -->
+              <div class="bg-zaitun-50/90 border border-zaitun-200/90 rounded-2xl p-5 sm:p-7">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zaitun-700 mb-2.5">
+                  <svg class="w-4 h-4 text-emas-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                  <span>Doa Tulus untukmu &amp; Rumah Tangga Kita</span>
+                </div>
+                <p
+                  id="tampilDoa"
+                  oninput="ambilEditLangsung('doa', this.innerText)"
+                  class="text-arang-900 font-normal leading-relaxed rounded-xl transition-colors"
+                ></p>
+              </div>
+
+              <!-- Kotak Rahasia Khusus Nurdin -->
+              <div id="kotakBagianRahasia" class="bg-emas-100/65 border border-emas-300/90 rounded-2xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-widest text-emas-600">
+                    Bisikan &amp; Nama Rahasia
+                  </span>
+                  <button
+                    type="button"
+                    id="tombolKunciRahasia"
+                    onclick="toggleKunciRahasia()"
+                    class="no-print text-xs font-medium px-3 py-1 rounded-lg bg-krem-50 hover:bg-emas-200/70 text-arang-800 border border-emas-300 cursor-pointer transisi-halus"
+                  >
+                    Kunci Kembali
+                  </button>
+                </div>
+
+                <!-- Form pembuka jika bagian rahasia sedang terkunci -->
+                <div id="formBukaRahasia" class="no-print space-y-2.5">
+                  <p class="text-sm text-arang-800">
+                    Bagian rahasia ini dikunci khusus untuk <strong>Nurdin</strong>.
+                    <span id="teksPetunjukRahasia" class="block text-xs text-zaitun-700 mt-0.5"></span>
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="password"
+                      id="inputTebakSandiRahasia"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();bukaKunciRahasia();}"
+                      placeholder="Masukkan kata sandi rahasia..."
+                      class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-emas-300 focus:border-emas-400 outline-none text-sm text-arang-900"
+                    />
+                    <button
+                      type="button"
+                      onclick="bukaKunciRahasia()"
+                      class="px-4 py-2 rounded-xl bg-zaitun-700 hover:bg-zaitun-800 text-krem-50 text-sm font-medium cursor-pointer transisi-halus"
+                    >
+                      Buka Rahasia
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Konten nama & pesan rahasia saat terbuka -->
+                <div id="isiBagianRahasia" class="space-y-2">
+                  <p class="font-serifElegant text-xl sm:text-2xl font-semibold text-arang-900">
+                    Panggilan Rahasia: <span id="tampilNamaRahasia" class="italic text-zaitun-800"></span>
+                  </p>
+                  <p id="tampilPesanRahasia" class="text-sm sm:text-base text-arang-800 leading-relaxed"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. Kutipan & Pesan Singkat Islami Interaktif -->
+            <section class="no-print mt-2 pt-7 border-t border-emas-200/80">
+              <div class="bg-krem-100/90 border border-emas-200 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-widest text-zaitun-700">
+                    Kutipan &amp; Pesan Singkat
+                  </span>
+                  <span id="indikatorKutipan" class="text-xs font-medium text-emas-600 bg-krem-50 px-2.5 py-1 rounded-full border border-emas-200">
+                    1 dari 5
+                  </span>
+                </div>
+
+                <blockquote
+                  id="teksKutipanAktif"
+                  contenteditable="true"
+                  onblur="simpanKutipanKustom(this.innerText)"
+                  title="Klik untuk menyesuaikan kutipan atau pesan singkat"
+                  class="font-serifElegant italic text-xl sm:text-2xl text-arang-900 leading-snug focus:outline-none focus:bg-white/70 focus:p-2 focus:-mx-2 rounded-xl"
+                ></blockquote>
+
+                <p id="sumberKutipanAktif" class="mt-2 text-xs sm:text-sm font-medium text-zaitun-700"></p>
+
+                <div class="mt-4 pt-4 border-t border-emas-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div id="daftarChipKutipan" class="flex flex-wrap items-center gap-1.5"></div>
+
+                  <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button
+                      type="button"
+                      onclick="gantiKutipanSebelumnya()"
+                      aria-label="Kutipan sebelumnya"
+                      class="px-3 py-1.5 rounded-xl text-xs font-medium bg-krem-50 hover:bg-zaitun-100 text-arang-800 border border-zaitun-200 cursor-pointer transisi-halus"
+                    >
+                      Sebelumnya
+                    </button>
+                    <button
+                      type="button"
+                      onclick="gantiKutipanBerikutnya()"
+                      aria-label="Kutipan berikutnya"
+                      class="px-3 py-1.5 rounded-xl text-xs font-medium bg-zaitun-700 hover:bg-zaitun-800 text-krem-50 cursor-pointer transisi-halus"
+                    >
+                      Berikutnya
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Penutup & Tanda Tangan Surat -->
+            <footer class="mt-10 pt-8 border-t border-emas-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <div class="text-sm text-arang-700">
+                <p class="italic">Semoga setiap lelahmu dalam mencari nafkah dan menebar kebaikan diganti dengan pahala serta ketenangan yang berlipat.</p>
+                <p id="tanggalSurat" class="mt-1.5 text-xs text-zaitun-700 font-medium"></p>
+              </div>
+
+              <div class="sm:text-right">
+                <p class="text-xs uppercase tracking-widest text-emas-600 font-semibold mb-1">Dari yang selalu mendoakanmu,</p>
+                <p id="tampilNamaIstri" class="font-serifElegant text-2xl sm:text-3xl font-semibold text-arang-900">
+                  Istrimu yang menyayangimu karena Allah
+                </p>
+              </div>
+            </footer>
+
+          </article>
+        </main>
+      </div>
+    </section>
+
+    <!-- Catatan kaki halaman -->
+    <p class="no-print text-center text-xs text-zaitun-700 mt-6">
+      Dibuat dengan penuh cinta &amp; ketulusan · Klik amplop untuk membuka atau menutup surat, dan gunakan <strong>Sesuaikan Surat</strong> untuk mengubah isi kapan saja.
+    </p>
+  </div>
+
+  <script>
+    /**
+     * Data bawaan surat cinta islami untuk suami bernama Nurdin.
+     * Didesain agar hangat, lembut, dan mudah dipersonalisasi.
+     */
+    const DATA_BAWAAN = {
+      panggilanSuami: 'Imamku',
+      namaSuami: 'Nurdin',
+      namaIstri: 'Istrimu yang menyayangimu karena Allah',
+      paragraf1:
+        'Alhamdulillah, setiap kali aku menoleh dan menyadari bahwa Allah telah mempertemukan serta menitipkanmu sebagai pendamping hidupku, hatiku selalu dipenuhi rasa syukur yang tak terhingga. Terima kasih telah hadir membawa teduh di tengah riuhnya hari, menguatkan saat langkah terasa berat, dan menemani perjalanan kita dengan kesabaran yang begitu tulus.',
+      paragraf2:
+        'Bagiku, engkau bukan sekadar belahan jiwa, melainkan imam yang menuntunku mendekat kepada-Nya, pendamping yang menjadi tempat pulang paling menenangkan, serta penguat saat ujian singgah. Cara engkau berikhtiar, menjaga amanah keluarga, dan memperlakukanku dengan kelembutan membuatku semakin merasakan indahnya cinta yang tumbuh karena Allah.',
+      doa:
+        'Ya Allah, muliakanlah suamiku Nurdin, lapangkanlah dadanya, kuatkanlah pundaknya dalam menafkahi dan membimbing kami, serta jagalah kesehatannya. Limpahkanlah ke dalam rumah tangga kami sakinah yang menenangkan, mawaddah yang menghangatkan, dan warahmah yang menyatukan hati kami dalam kebaikan hingga ke surga-Mu kelak.',
+      namaRahasia: 'Penyejuk Hati & Cahaya Rumahku',
+      pesanRahasia:
+        'Di balik semua doa yang kusebut pelan-pelan, namamu selalu jadi yang pertama kupanjatkan sebelum terlelap.',
+      sandiRahasia: 'nurdin',
+      petunjukRahasia: 'Petunjuk: nama depan suamimu (huruf kecil semua)'
+    };
+
+    /**
+     * Kumpulan kutipan & pesan singkat islami yang bisa diganti atau diklik langsung.
+     */
+    const KUTIPAN_LIST = [
+      {
+        teks: '“Sebaik-baik kalian adalah yang paling baik kepada keluarganya, dan aku adalah yang paling baik kepada keluargaku.”',
+        sumber: 'Pesan Nabawi · HR. Tirmidzi'
+      },
+      {
+        teks: '“Di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya.”',
+        sumber: 'QS. Ar-Rum: 21'
+      },
+      {
+        teks: '“Cinta terbaik bukanlah sekadar saling memandang, melainkan saling menggenggam tangan menuju arah yang sama: ridha dan surga-Nya.”',
+        sumber: 'Catatan Hati Istri'
+      },
+      {
+        teks: '“Terima kasih telah menjadi rumah tempat lelahmu berlabuh dan tempat doaku selalu tertuju setiap selesai sujud.”',
+        sumber: 'Pesan Singkat untuk Suami'
+      },
+      {
+        teks: '“Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (qurrata a’yun), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.”',
+        sumber: 'QS. Al-Furqan: 74'
+      }
+    ];
+
+    // State aplikasi
+    let stateSurat = {
+      panggilanSuami: DATA_BAWAAN.panggilanSuami,
+      namaSuami: DATA_BAWAAN.namaSuami,
+      namaIstri: DATA_BAWAAN.namaIstri,
+      paragraf1: DATA_BAWAAN.paragraf1,
+      paragraf2: DATA_BAWAAN.paragraf2,
+      doa: DATA_BAWAAN.doa,
+      namaRahasia: DATA_BAWAAN.namaRahasia,
+      pesanRahasia: DATA_BAWAAN.pesanRahasia,
+      sandiRahasia: DATA_BAWAAN.sandiRahasia,
+      petunjukRahasia: DATA_BAWAAN.petunjukRahasia,
+      rahasiaTerbuka: false,
+      indeksKutipan: 0,
+      kutipanKustom: [...KUTIPAN_LIST],
+      modeEdit: false,
+      amplopTerbuka: false
+    };
+
+    let timerToast = null;
+
+    /**
+     * Menampilkan pesan notifikasi singkat di bagian bawah layar.
+     */
+    function tampilkanToast(pesan) {
+      const wadah = document.getElementById('toastNotifikasi');
+      const teks = document.getElementById('pesanToast');
+      if (!wadah || !teks) return;
+
+      teks.textContent = pesan;
+      wadah.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      wadah.classList.add('opacity-100', 'translate-y-0');
+
+      if (timerToast) {
+        clearTimeout(timerToast);
+      }
+      timerToast = setTimeout(() => {
+        wadah.classList.remove('opacity-100', 'translate-y-0');
+        wadah.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2600);
+    }
+
+    /**
+     * Merender ulang tampilan amplop, surat, dan kutipan berdasarkan state terkini.
+     */
+    function renderSurat() {
+      const panggilanBersih = stateSurat.panggilanSuami.trim() || 'Sayang';
+      const namaSuamiBersih = stateSurat.namaSuami.trim() || 'Nurdin';
+      const namaIstriBersih = stateSurat.namaIstri.trim() || 'Istrimu';
+
+      document.getElementById('labelAmplopNurdin').textContent = namaSuamiBersih;
+      document.getElementById('judulAtasNurdin').textContent = namaSuamiBersih;
+      document.getElementById('ringkasanPenerimaSurat').textContent = namaSuamiBersih;
+      document.getElementById('tampilPanggilanSuami').textContent = panggilanBersih;
+      document.getElementById('tampilNamaSuami').textContent = namaSuamiBersih;
+      document.getElementById('tampilNamaIstri').textContent = namaIstriBersih;
+
+      document.getElementById('tampilParagraf1').textContent = stateSurat.paragraf1;
+      document.getElementById('tampilParagraf2').textContent = stateSurat.paragraf2;
+      document.getElementById('tampilDoa').textContent = stateSurat.doa;
+
+      // Render bagian nama & pesan rahasia
+      const adaSandi = Boolean(stateSurat.sandiRahasia.trim());
+      const bolehTampilRahasia = !adaSandi || stateSurat.rahasiaTerbuka;
+      const formBuka = document.getElementById('formBukaRahasia');
+      const isiRahasia = document.getElementById('isiBagianRahasia');
+      const tombolKunci = document.getElementById('tombolKunciRahasia');
+      const teksPetunjuk = document.getElementById('teksPetunjukRahasia');
+
+      document.getElementById('tampilNamaRahasia').textContent =
+        stateSurat.namaRahasia.trim() || 'Rahasia Kita Berdua';
+      document.getElementById('tampilPesanRahasia').textContent =
+        stateSurat.pesanRahasia.trim() || 'Ada banyak rasa sayang yang kusimpan khusus untukmu.';
+      teksPetunjuk.textContent = stateSurat.petunjukRahasia.trim();
+
+      if (bolehTampilRahasia) {
+        formBuka.classList.add('hidden');
+        isiRahasia.classList.remove('hidden');
+        tombolKunci.classList.toggle('hidden', !adaSandi);
+      } else {
+        formBuka.classList.remove('hidden');
+        isiRahasia.classList.add('hidden');
+        tombolKunci.classList.add('hidden');
+      }
+
+      // Render kutipan aktif
+      const kutipan = stateSurat.kutipanKustom[stateSurat.indeksKutipan] || KUTIPAN_LIST[0];
+      document.getElementById('teksKutipanAktif').textContent = kutipan.teks;
+      document.getElementById('sumberKutipanAktif').textContent = kutipan.sumber;
+      document.getElementById('indikatorKutipan').textContent =
+        `${stateSurat.indeksKutipan + 1} dari ${stateSurat.kutipanKustom.length}`;
+
+      // Atur status visual amplop terbuka / tertutup
+      const wadahAmplop = document.getElementById('wadahInteraktifAmplop');
+      const teksTombolAmplop = document.getElementById('teksTombolAmplop');
+      const statusPesanAmplop = document.getElementById('statusPesanAmplop');
+
+      if (stateSurat.amplopTerbuka) {
+        wadahAmplop.classList.add('amplop-terbuka');
+        teksTombolAmplop.textContent = 'Tutup Amplop Surat';
+        statusPesanAmplop.innerHTML =
+          `Amplop untuk <strong>${namaSuamiBersih}</strong> telah terbuka. Silakan baca surat dan doa di bawah ini dengan penuh ketenangan.`;
+      } else {
+        wadahAmplop.classList.remove('amplop-terbuka');
+        teksTombolAmplop.textContent = 'Buka Amplop Surat';
+        statusPesanAmplop.innerHTML =
+          `Sentuh amplop atau tekan tombol <strong>Buka Amplop Surat</strong> untuk membuka penutup dan membaca surat untuk <strong>${namaSuamiBersih}</strong>.`;
+      }
+
+      // Atur status contenteditable pada paragraf surat sesuai mode edit
+      const dapatDiedit = stateSurat.modeEdit;
+      ['tampilParagraf1', 'tampilParagraf2', 'tampilDoa'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.setAttribute('contenteditable', dapatDiedit ? 'true' : 'false');
+        if (dapatDiedit) {
+          el.classList.add('ring-1', 'ring-emas-300', 'bg-emas-100/40', 'p-3', '-mx-3', 'cursor-text');
+        } else {
+          el.classList.remove('ring-1', 'ring-emas-300', 'bg-emas-100/40', 'p-3', '-mx-3', 'cursor-text');
+        }
+      });
+
+      renderChipKutipan();
+    }
+
+    /**
+     * Membuka amplop surat dengan animasi penutup dan memunculkan lembar surat.
+     */
+    function bukaAmplop() {
+      if (!stateSurat.amplopTerbuka) {
+        stateSurat.amplopTerbuka = true;
+        renderSurat();
+        tampilkanToast(`Amplop untuk ${stateSurat.namaSuami.trim() || 'Nurdin'} telah dibuka`);
+      }
+    }
+
+    /**
+     * Menutup kembali amplop surat dengan halus.
+     */
+    function tutupAmplop() {
+      if (stateSurat.amplopTerbuka) {
+        stateSurat.amplopTerbuka = false;
+        renderSurat();
+        const wadah = document.getElementById('wadahInteraktifAmplop');
+        if (wadah) {
+          wadah.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        tampilkanToast('Amplop surat ditutup kembali');
+      }
+    }
+
+    /**
+     * Mengubah status buka/tutup amplop.
+     */
+    function toggleAmplop() {
+      if (stateSurat.amplopTerbuka) {
+        tutupAmplop();
+      } else {
+        bukaAmplop();
+      }
+    }
+
+    /**
+     * Menangani klik langsung pada permukaan amplop.
+     */
+    function klikPermukaanAmplop(event) {
+      if (event.target.closest('button')) return;
+      toggleAmplop();
+    }
+
+    /**
+     * Memulai ulang pembacaan surat dari awal dengan menggeser ke bagian atas surat.
+     */
+    function bacaUlangSurat() {
+      if (!stateSurat.amplopTerbuka) {
+        stateSurat.amplopTerbuka = true;
+        renderSurat();
+      }
+      const lembar = document.getElementById('wadahLembarSurat');
+      if (lembar) {
+        lembar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      tampilkanToast('Membaca ulang surat untukmu');
+    }
+
+    /**
+     * Memformat tanggal hari ini dalam bahasa Indonesia.
+     */
+    function setTanggalHariIni() {
+      const elemenTanggal = document.getElementById('tanggalSurat');
+      if (!elemenTanggal) return;
+      try {
+        const sekarang = new Date();
+        const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        elemenTanggal.textContent = sekarang.toLocaleDateString('id-ID', opsi);
+      } catch (err) {
+        elemenTanggal.textContent = '';
+      }
+    }
+
+    /**
+     * Mengisi nilai awal form editor dari state.
+     */
+    function isiFormEditor() {
+      const setNilai = (id, nilai) => {
+        const el = document.getElementById(id);
+        if (el) el.value = nilai ?? '';
+      };
+
+      setNilai('inputPanggilanSuami', stateSurat.panggilanSuami);
+      setNilai('inputNamaSuami', stateSurat.namaSuami);
+      setNilai('inputNamaIstri', stateSurat.namaIstri);
+      setNilai('inputNamaRahasia', stateSurat.namaRahasia);
+      setNilai('inputSandiRahasia', stateSurat.sandiRahasia);
+      setNilai('inputPetunjukRahasia', stateSurat.petunjukRahasia);
+      setNilai('textareaPesanRahasia', stateSurat.pesanRahasia);
+      setNilai('textareaParagraf1', stateSurat.paragraf1);
+      setNilai('textareaParagraf2', stateSurat.paragraf2);
+      setNilai('textareaDoa', stateSurat.doa);
+    }
+
+    /**
+     * Merender tombol pilihan cepat kutipan.
+     */
+    function renderChipKutipan() {
+      const wadahChip = document.getElementById('daftarChipKutipan');
+      if (!wadahChip) return;
+
+      wadahChip.innerHTML = '';
+      stateSurat.kutipanKustom.forEach((item, idx) => {
+        const tombol = document.createElement('button');
+        tombol.type = 'button';
+        const aktif = idx === stateSurat.indeksKutipan;
+        tombol.className = aktif
+          ? 'px-3 py-1.5 rounded-full text-xs font-medium bg-zaitun-700 text-krem-50 shadow-sm cursor-pointer transisi-halus'
+          : 'px-3 py-1.5 rounded-full text-xs font-medium bg-krem-100 hover:bg-zaitun-100 text-zaitun-800 border border-zaitun-200 cursor-pointer transisi-halus';
+        tombol.textContent = `Pesan ${idx + 1}`;
+        tombol.onclick = () => {
+          stateSurat.indeksKutipan = idx;
+          renderSurat();
+        };
+        wadahChip.appendChild(tombol);
+      });
+    }
+
+    /**
+     * Sinkronisasi input form ke state surat.
+     */
+    function sinkronkanData() {
+      const ambilNilai = (id, fallback = '') => {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+
+      stateSurat.panggilanSuami = ambilNilai('inputPanggilanSuami', stateSurat.panggilanSuami);
+      stateSurat.namaSuami = ambilNilai('inputNamaSuami', stateSurat.namaSuami);
+      stateSurat.namaIstri = ambilNilai('inputNamaIstri', stateSurat.namaIstri);
+      stateSurat.namaRahasia = ambilNilai('inputNamaRahasia', stateSurat.namaRahasia);
+      stateSurat.sandiRahasia = ambilNilai('inputSandiRahasia', stateSurat.sandiRahasia);
+      stateSurat.petunjukRahasia = ambilNilai('inputPetunjukRahasia', stateSurat.petunjukRahasia);
+      stateSurat.pesanRahasia = ambilNilai('textareaPesanRahasia', stateSurat.pesanRahasia);
+      stateSurat.paragraf1 = ambilNilai('textareaParagraf1', stateSurat.paragraf1);
+      stateSurat.paragraf2 = ambilNilai('textareaParagraf2', stateSurat.paragraf2);
+      stateSurat.doa = ambilNilai('textareaDoa', stateSurat.doa);
+      renderSurat();
+    }
+
+    /**
+     * Membuka bagian nama & pesan rahasia jika kata sandi sesuai.
+     */
+    function bukaKunciRahasia() {
+      const inputSandi = document.getElementById('inputTebakSandiRahasia');
+      const tebakan = (inputSandi ? inputSandi.value : '').trim().toLowerCase();
+      const sandiBenar = stateSurat.sandiRahasia.trim().toLowerCase();
+
+      if (!sandiBenar || tebakan === sandiBenar) {
+        stateSurat.rahasiaTerbuka = true;
+        if (inputSandi) inputSandi.value = '';
+        renderSurat();
+        tampilkanToast('Nama & pesan rahasia terbuka');
+      } else {
+        tampilkanToast('Kata sandi belum tepat, coba cek petunjuknya ya');
+      }
+    }
+
+    /**
+     * Mengunci kembali bagian nama & pesan rahasia.
+     */
+    function toggleKunciRahasia() {
+      stateSurat.rahasiaTerbuka = !stateSurat.rahasiaTerbuka;
+      renderSurat();
+      tampilkanToast(stateSurat.rahasiaTerbuka ? 'Bagian rahasia dibuka' : 'Bagian rahasia dikunci kembali');
+    }
+
+    /**
+     * Mengambil perubahan teks langsung dari paragraf surat saat mode edit aktif.
+     */
+    function ambilEditLangsung(field, nilaiBaru) {
+      if (!stateSurat.modeEdit) return;
+      stateSurat[field] = nilaiBaru;
+      if (field === 'paragraf1') document.getElementById('textareaParagraf1').value = nilaiBaru;
+      if (field === 'paragraf2') document.getElementById('textareaParagraf2').value = nilaiBaru;
+      if (field === 'doa') document.getElementById('textareaDoa').value = nilaiBaru;
+    }
+
+    /**
+     * Mengaktifkan atau menonaktifkan mode edit surat.
+     */
+    function toggleModeEdit() {
+      stateSurat.modeEdit = !stateSurat.modeEdit;
+      const panel = document.getElementById('panelEditor');
+      const label = document.getElementById('labelModeEdit');
+
+      if (stateSurat.modeEdit) {
+        panel.classList.remove('hidden');
+        label.textContent = 'Tutup Editor';
+        isiFormEditor();
+        tampilkanToast('Mode penyesuaian aktif');
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = 'Sesuaikan Surat';
+        tampilkanToast('Perubahan surat tersimpan di halaman');
+      }
+      renderSurat();
+    }
+
+    /**
+     * Mengembalikan seluruh teks ke versi bawaan.
+     */
+    function resetKeBawaan() {
+      stateSurat = {
+        ...stateSurat,
+        panggilanSuami: DATA_BAWAAN.panggilanSuami,
+        namaSuami: DATA_BAWAAN.namaSuami,
+        namaIstri: DATA_BAWAAN.namaIstri,
+        paragraf1: DATA_BAWAAN.paragraf1,
+        paragraf2: DATA_BAWAAN.paragraf2,
+        doa: DATA_BAWAAN.doa,
+        namaRahasia: DATA_BAWAAN.namaRahasia,
+        pesanRahasia: DATA_BAWAAN.pesanRahasia,
+        sandiRahasia: DATA_BAWAAN.sandiRahasia,
+        petunjukRahasia: DATA_BAWAAN.petunjukRahasia,
+        rahasiaTerbuka: false,
+        kutipanKustom: [...KUTIPAN_LIST],
+        indeksKutipan: 0
+      };
+      isiFormEditor();
+      renderSurat();
+      tampilkanToast('Teks dikembalikan ke bawaan');
+    }
+
+    /**
+     * Berpindah ke kutipan berikutnya.
+     */
+    function gantiKutipanBerikutnya() {
+      stateSurat.indeksKutipan = (stateSurat.indeksKutipan + 1) % stateSurat.kutipanKustom.length;
+      renderSurat();
+    }
+
+    /**
+     * Berpindah ke kutipan sebelumnya.
+     */
+    function gantiKutipanSebelumnya() {
+      stateSurat.indeksKutipan =
+        (stateSurat.indeksKutipan - 1 + stateSurat.kutipanKustom.length) % stateSurat.kutipanKustom.length;
+      renderSurat();
+    }
+
+    /**
+     * Menyimpan perubahan kutipan yang diketik langsung oleh pengguna.
+     */
+    function simpanKutipanKustom(teksBaru) {
+      const bersih = teksBaru.trim();
+      if (!bersih) {
+        renderSurat();
+        return;
+      }
+      stateSurat.kutipanKustom[stateSurat.indeksKutipan] = {
+        ...stateSurat.kutipanKustom[stateSurat.indeksKutipan],
+        teks: bersih,
+        sumber: 'Pesan Kustom Pilihanmu'
+      };
+      document.getElementById('sumberKutipanAktif').textContent = 'Pesan Kustom Pilihanmu';
+      tampilkanToast('Kutipan diperbarui');
+    }
+
+    /**
+     * Menyusun teks lengkap surat untuk disalin.
+     */
+    function susunTeksLengkapSurat() {
+      const panggilan = stateSurat.panggilanSuami.trim() || 'Sayang';
+      const namaSuami = stateSurat.namaSuami.trim() || 'Suamiku';
+      const namaIstri = stateSurat.namaIstri.trim() || 'Istrimu';
+      const kutipan = stateSurat.kutipanKustom[stateSurat.indeksKutipan] || KUTIPAN_LIST[0];
+
+      return [
+        'Bismillahirrahmanirrahim',
+        'Assalamu’alaikum warahmatullahi wabarakatuh',
+        '',
+        `Untuk ${panggilan}, ${namaSuami}`,
+        '',
+        stateSurat.paragraf1.trim(),
+        '',
+        stateSurat.paragraf2.trim(),
+        '',
+        '--- Doa untukmu & Rumah Tangga Kita ---',
+        stateSurat.doa.trim(),
+        '',
+        '--- Pesan Singkat ---',
+        `${kutipan.teks} (${kutipan.sumber})`,
+        '',
+        'Aamiin Ya Rabbal ‘Aalamiin.',
+        `Dari: ${namaIstri}`
+      ].join('\n');
+    }
+
+    /**
+     * Menyalin teks surat ke clipboard menggunakan metode yang aman di berbagai frame/browser.
+     */
+    function salinSurat() {
+      const teks = susunTeksLengkapSurat();
+      const areaSementara = document.createElement('textarea');
+      areaSementara.value = teks;
+      areaSementara.setAttribute('readonly', '');
+      areaSementara.style.position = 'fixed';
+      areaSementara.style.left = '-9999px';
+      document.body.appendChild(areaSementara);
+
+      try {
+        areaSementara.select();
+        areaSementara.setSelectionRange(0, teks.length);
+        const berhasil = document.execCommand('copy');
+        if (berhasil) {
+          tampilkanToast('Surat cinta berhasil disalin ke papan klip');
+        } else {
+          tampilkanToast('Tidak dapat menyalin otomatis, silakan pilih teks secara manual');
+        }
+      } catch (err) {
+        tampilkanToast('Terjadi kendala saat menyalin teks');
+      } finally {
+        document.body.removeChild(areaSementara);
+      }
+    }
+
+    /**
+     * Membuka dialog cetak / simpan sebagai PDF (memastikan lembar surat tampil saat dicetak).
+     */
+    function cetakSurat() {
+      try {
+        if (!stateSurat.amplopTerbuka) {
+          stateSurat.amplopTerbuka = true;
+          renderSurat();
+        }
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      } catch (err) {
+        tampilkanToast('Gunakan menu cetak peramban untuk menyimpan surat');
+      }
+    }
+
+    // Inisialisasi saat halaman siap
+    document.addEventListener('DOMContentLoaded', () => {
+      setTanggalHariIni();
+      isiFormEditor();
+      renderSurat();
+    });
+  </script>
+</body>
+</html>
